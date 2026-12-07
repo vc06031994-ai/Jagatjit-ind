@@ -6,7 +6,7 @@ import { groupFinancialReports } from './financialPeriods.js';
 import { categoryKey, getDocumentDate, loadFinancialReports } from './financialData.js';
 import { buildFinancialCatalog, resolveFinancialView } from './financialCatalog.js';
 import { openHtmlDocument } from './openHtmlDocument.js';
-import { COMPLIANCE_REQUIREMENTS, getRequirementReports, isGovernanceCategory } from './complianceRequirements.js';
+import { getRegulationDisclosures, isRegulation46Category } from './regulationDisclosures.js';
 import { LuVote } from 'react-icons/lu';
 import { TbDeviceDesktopSearch, TbUserShield, TbChartPie, TbShieldCheck,
   TbChartBar, TbAffiliate, TbReportAnalytics, TbFileSearch, TbFileCertificate,
@@ -41,9 +41,7 @@ const Financial = () => {
   const [searchParams] = useSearchParams();
   const category = categoryKey(searchParams.get('category') || '');
   const showAll = searchParams.get('view') === 'all';
-  const requirementId = searchParams.get('requirement');
-  const showGovernanceReports = searchParams.get('view') === 'reports';
-  const viewKey = `${category || (showAll ? 'all' : 'directory')}:${requirementId || ''}:${showGovernanceReports}`;
+  const viewKey = category || (showAll ? 'all' : 'directory');
   const contentRef = useRef(null);
   const sectionRef = useRef(null);
   const navigationRef = useRef(null);
@@ -65,27 +63,13 @@ const Financial = () => {
     return () => { active = false; };
   }, [retry]);
 
-  const catalog = useMemo(() => {
-    const categories = buildFinancialCatalog(reports);
-    // The compliance index remains reachable even before governance reports exist.
-    if (!categories.some((item) => isGovernanceCategory(item.key))) {
-      categories.splice(Math.min(1, categories.length), 0, {
-        key: 'corporate governance reports', label: 'Corporate Governance Reports',
-        icon: 'governance', reports: [],
-      });
-    }
-    return categories;
-  }, [reports]);
+  const catalog = useMemo(() => buildFinancialCatalog(reports), [reports]);
   const view = useMemo(() => resolveFinancialView(catalog, reports, { category, all: showAll }), [catalog, reports, category, showAll]);
   const isDirectory = view.type === 'directory';
-  const isGovernance = isGovernanceCategory(category);
-  const isComplianceIndex = isGovernance && !requirementId && !showGovernanceReports;
-  const requirement = isGovernance ? COMPLIANCE_REQUIREMENTS.find((item) => item.id === requirementId && !item.heading && !item.sourceNA && !item.page) : undefined;
-  const filteredReports = useMemo(() => requirementId && isGovernance
-    ? getRequirementReports(requirement, reports) : view.reports, [requirementId, isGovernance, requirement, reports, view]);
+  const isComplianceIndex = view.type === 'documents' && isRegulation46Category(category);
+  const filteredReports = view.reports;
   const groups = useMemo(() => groupFinancialReports(filteredReports), [filteredReports]);
-  const governanceHref = categoryHref(category);
-  const invalidRequirement = isGovernance && requirementId && !requirement;
+  const disclosures = useMemo(() => getRegulationDisclosures(reports, category), [reports, category]);
 
   useEffect(() => {
     if (loading || error || previousView.current === viewKey) return;
@@ -190,9 +174,9 @@ const Financial = () => {
         )}
 
         <div ref={contentRef} className="fin-content" tabIndex={-1}>
-          {!isDirectory && <Link to={isGovernance && (requirementId || showGovernanceReports) ? governanceHref : '/investors/financial'} className="fin-back-link"><FiArrowLeft aria-hidden="true" /> {isGovernance && (requirementId || showGovernanceReports) ? 'Back to Compliance Requirements' : 'Back to Investor Home'}</Link>}
+          {!isDirectory && <Link to="/investors/financial" className="fin-back-link"><FiArrowLeft aria-hidden="true" /> Back to Investor Home</Link>}
           <header className={`fin-page-heading ${isDirectory ? 'fin-directory-heading' : ''}`}>
-            <h2>{loading || error ? 'Investors' : requirement ? `(${requirement.clause || requirement.id}) ${requirement.text}` : view.label}</h2>
+            <h2>{loading || error ? 'Investors' : view.label}</h2>
             {isDirectory && <p>Select a category to view financial reports and shareholder documents.</p>}
           </header>
           <div id="fin-results" className="fin-results" role="region" aria-label="Financial documents" aria-busy={loading}>
@@ -214,30 +198,23 @@ const Financial = () => {
             ) : isComplianceIndex ? (
               <section className="fin-compliance" aria-labelledby="fin-compliance-title">
                 <h3 id="fin-compliance-title">Disclosures under Regulation 46 of the LODR</h3>
-                <p>Requirements reproduced from the supplied compliance sheet. Select “Click here” to view the relevant page or published documents.</p>
-                <div className="fin-compliance-actions">
-                  <a className="fin-category-button" href="/templates/regulation-46-compliance-template.xlsx" download>Download Compliance Excel Template</a>
-                  <Link className="fin-category-button" to={`${governanceHref}&view=reports`}>View Corporate Governance Reports</Link>
-                </div>
-                <div className="fin-table-wrap">
-                  <table className="fin-table fin-compliance-table">
-                    <caption className="fin-sr-only">Particulars under Regulation 46 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015</caption>
-                    <thead><tr><th scope="col">Particulars under Regulation 46 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015</th><th scope="col">Weblink</th></tr></thead>
-                    <tbody>{COMPLIANCE_REQUIREMENTS.map((item) => {
-                      const matches = getRequirementReports(item, reports);
-                      return <tr key={item.id} className={item.heading ? 'fin-compliance-group' : undefined}>
-                        <th scope="row">({item.clause || item.id}) {item.text}</th>
-                        <td>{item.heading ? null : item.sourceNA ? <span className="fin-compliance-status">N/A (as supplied)</span>
-                          : item.page ? <Link to={item.page} aria-label={`View ${item.text}`}>Click here</Link>
-                            : matches.length ? <Link to={`${governanceHref}&requirement=${item.id}`} aria-label={`View ${item.text}`}>Click here</Link>
-                              : <span className="fin-compliance-status">Document pending</span>}</td>
-                      </tr>;
-                    })}</tbody>
-                  </table>
-                </div>
-                <p className="fin-compliance-note">“N/A” follows the supplied sheet and is subject to company confirmation. “Document pending” means no matching archive record was identified; it is not a compliance determination. Linked content should be reviewed by the company for completeness and currency.</p>
+                <p>Select “Click here” to open a published document in a new tab.</p>
+                {disclosures.length === 0 ? <div className="fin-state"><h3>No documents available</h3><p>Disclosures will appear here when published.</p></div> : (
+                  <div className="fin-table-wrap">
+                    <table className="fin-table fin-compliance-table">
+                      <caption className="fin-sr-only">Published documents under Regulation 46</caption>
+                      <thead><tr><th scope="col">Particulars</th><th scope="col">Weblink</th></tr></thead>
+                      <tbody>{disclosures.map((report, index) => <tr key={report.id || `${report.file_name}-${index}`}>
+                        <th scope="row">{report.file_name}</th>
+                        <td>{report.file_url ? <a href={report.file_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${report.file_name} (new tab)`}>Click here</a>
+                          : report.html_content ? <button type="button" className="fin-disclosure-link" onClick={() => openHtmlDocument(report)} aria-label={`Open ${report.file_name} (new tab)`}>Click here</button>
+                            : <span className="fin-compliance-status">File unavailable</span>}</td>
+                      </tr>)}</tbody>
+                    </table>
+                  </div>
+                )}
               </section>
-            ) : view.type === 'not-found' || invalidRequirement ? (
+            ) : view.type === 'not-found' ? (
               <div className="fin-state"><h2>This category is not available</h2><p>Please choose a category from the tabs above, or view all documents.</p><Link className="fin-category-button" to="?view=all">View All Documents</Link></div>
             ) : (
               <>

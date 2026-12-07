@@ -31,23 +31,18 @@ in `api/`. See `api/README.md` for Laravel setup.
   never sample financial data.
 - Run `npm run test:financial` for pagination, date, grouping and category-navigation tests.
 
-## Corporate Governance compliance index
+## Regulation 46 disclosure table
 
-- Corporate Governance Reports opens a Regulation 46 requirements index based on
-  the client's supplied `Regulation 46 Requirements.xlsx`, not an editable embed.
-  Share Holding Pattern and other category links keep their existing document views.
-- All 33 source rows (including the Financial Information heading) are included.
-  Internal JIL review remarks and unrelated Milkfood reference text are not published.
-- `complianceRequirements.js` defines the requirements and conservative matching
-  rules against CMS titles/descriptions and exact category labels. No source entries
-  are changed. Check matches with the company before compliance sign-off.
-- Click here opens an existing internal page or a scoped document view. Quarterly
-  records retain the April–March Q1–Q4 layout; annual/policy records use year tables.
-  No matching record shows Document pending. N/A is explicitly marked as supplied,
-  not independently verified. All original governance reports are still accessible
-  via View Corporate Governance Reports; unknown requirements show an error state.
-- The public Excel download is a **blank capture template**, generated from these
-  same requirements, not the original workbook with internal notes. Completed Excel
-  edits do not automatically sync to Contentful or the website. Add/review published
-  documents in Contentful and adjust matching rules when new naming conventions arise.
-- Regenerate the template with `python3 scripts/build-compliance-template.py`.
+- Details under Regulation 46 opens a Particulars | Weblink table, using the
+  spreadsheet as a layout reference only. Every row is an actual published
+  Contentful record assigned to that selected category; titles and URLs come
+  from the CMS, not copied spreadsheet requirements or inferred keyword matches.
+- Click here opens the original linked file in a new tab. HTML-only records
+  retain the secure preview with Print / Save as PDF. Missing files show
+  File unavailable. Records without dates remain accessible.
+- No spreadsheet-based N/A statuses, static checklist, or Excel download is
+  displayed. Updating Contentful records updates this table on the next load.
+- Corporate Governance Reports and Share Holding Pattern open their original
+  report views directly, including Q1–Q4 grouping where reporting periods exist.
+- Option 1 cards, All Documents, document date/PDF icons, and other categories
+  remain available. No Contentful source records are modified.
