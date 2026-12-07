@@ -8,6 +8,7 @@ export default defineConfig({
     outDir: 'dist',
   },
   server: {
+    allowedHosts: ['.e2b.app'], // Allow the Arena development preview.
     historyApiFallback: true, // Enable SPA fallback for React Router
   },
   resolve: {

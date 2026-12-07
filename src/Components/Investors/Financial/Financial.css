@@ -252,3 +252,38 @@ body:has(.financial-page) .mobile-navbar { background-color: #010101; }
 @media (prefers-reduced-motion: reduce) {
   .financial-page .fin-nav-scroll { transition: none; }
 }
+
+/* Option 1: investor category cards, with the original square brand styling. */
+.financial-page .fin-category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.financial-page .fin-category-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 198px; padding: 28px 22px; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(145deg, #1b1b1b, #101010); color: #fff; text-decoration: none; text-align: center; }
+.financial-page .fin-category-card:is(:hover, :focus-visible) { border-color: var(--fin-gold); box-shadow: inset 0 3px var(--fin-gold); }
+.financial-page .fin-category-card:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.financial-page .fin-category-icon { display: inline-flex; align-items: center; justify-content: center; width: 76px; height: 76px; background: rgba(236,165,51,.1); color: var(--fin-gold); }
+.financial-page .fin-category-icon svg { width: 44px; height: 44px; stroke-width: 1.5; }
+.financial-page .fin-category-name { font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: .8px; text-transform: uppercase; overflow-wrap: anywhere; }
+.financial-page .fin-compliance h3 { color: #fff; font-size: 28px; }
+.financial-page .fin-compliance-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.financial-page .fin-compliance-table th:first-child { width: auto; }
+.financial-page .fin-compliance-table th:last-child { width: 180px; }
+.financial-page .fin-compliance-table tbody th { font-size: 16px; color: #fff; background: transparent; }
+.financial-page .fin-compliance-table :is(th, td) { padding: 12px 16px; }
+.financial-page .fin-compliance-table tbody tr:nth-child(even) { background: rgba(255,255,255,.035); }
+.financial-page .fin-compliance-table a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fin-gold); text-decoration: underline; text-underline-offset: 4px; }
+.financial-page .fin-compliance-table a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.financial-page .fin-compliance-group { background: rgba(236,165,51,.12) !important; }
+.financial-page .fin-compliance-status { color: var(--fin-muted); font-size: 14px; }
+.financial-page .fin-compliance .fin-compliance-note { font-size: 16px; color: var(--fin-muted); margin-top: 20px; }
+@media (max-width: 991px) {
+  .financial-page .fin-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+  .financial-page .fin-category-grid { gap: 12px; }
+  .financial-page .fin-category-card { padding: 22px 12px; min-height: 190px; gap: 16px; }
+  .financial-page .fin-category-icon { width: 64px; height: 64px; }
+  .financial-page .fin-category-icon svg { width: 38px; height: 38px; }
+  .financial-page .fin-compliance-table th:last-child { width: 104px; }
+  .financial-page .fin-compliance-table :is(th, td) { padding: 10px 8px; overflow-wrap: anywhere; }
+}
+@media (max-width: 359px) {
+  .financial-page .fin-category-grid { grid-template-columns: 1fr; }
+}
