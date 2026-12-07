@@ -33,16 +33,22 @@ in `api/`. See `api/README.md` for Laravel setup.
 
 ## Regulation 46 disclosure table
 
-- Details under Regulation 46 opens a Particulars | Weblink table, using the
-  spreadsheet as a layout reference only. Every row is an actual published
-  Contentful record assigned to that selected category; titles and URLs come
-  from the CMS, not copied spreadsheet requirements or inferred keyword matches.
-- Click here opens the original linked file in a new tab. HTML-only records
-  retain the secure preview with Print / Save as PDF. Missing files show
-  File unavailable. Records without dates remain accessible.
-- No spreadsheet-based N/A statuses, static checklist, or Excel download is
-  displayed. Updating Contentful records updates this table on the next load.
-- Corporate Governance Reports and Share Holding Pattern open their original
-  report views directly, including Q1–Q4 grouping where reporting periods exist.
-- Option 1 cards, All Documents, document date/PDF icons, and other categories
-  remain available. No Contentful source records are modified.
+- Details under Regulation 46 retains the Particulars | Weblink layout.
+  Column D (JIL Remarks) guides linking, not company content: Details of
+  Business links to `/aboutus/about`, and Board profiles to `/aboutus/ourteam`.
+  These links do not imply that page content has been revised or approved.
+- MOA/AOA links to all matching records already in the selected Regulation 46
+  category. Other marked review items link to matching published CMS reports
+  across categories (policies, results, annual reports, shareholding, etc.).
+  Explicit title/description terms and selected category aliases are defined in
+  `regulationDisclosures.js`; broad policy/governance folders are not substituted
+  for specific disclosures. Unmatched review items are not presented as verified
+  disclosures. Live content/accuracy still needs client review.
+- Group links open a filtered document view using `disclosure` in the URL,
+  keeping all matching revisions/years and a Back to Regulation 46 link.
+  Original files open in a new tab; HTML keeps Print / Save as PDF.
+- Every additional Regulation 46 CMS record remains visible. Missing files show
+  File unavailable; undated records remain accessible. No internal remarks,
+  spreadsheet-based N/A assertions or Excel download appear publicly.
+- Corporate Governance, Shareholding, Option 1 cards, All Documents and other
+  categories retain their existing views. No CMS source records are modified.

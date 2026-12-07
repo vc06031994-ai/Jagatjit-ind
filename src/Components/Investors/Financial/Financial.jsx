@@ -41,7 +41,8 @@ const Financial = () => {
   const [searchParams] = useSearchParams();
   const category = categoryKey(searchParams.get('category') || '');
   const showAll = searchParams.get('view') === 'all';
-  const viewKey = category || (showAll ? 'all' : 'directory');
+  const disclosureId = searchParams.get('disclosure');
+  const viewKey = `${category || (showAll ? 'all' : 'directory')}:${disclosureId || ''}`;
   const contentRef = useRef(null);
   const sectionRef = useRef(null);
   const navigationRef = useRef(null);
@@ -66,10 +67,13 @@ const Financial = () => {
   const catalog = useMemo(() => buildFinancialCatalog(reports), [reports]);
   const view = useMemo(() => resolveFinancialView(catalog, reports, { category, all: showAll }), [catalog, reports, category, showAll]);
   const isDirectory = view.type === 'directory';
-  const isComplianceIndex = view.type === 'documents' && isRegulation46Category(category);
-  const filteredReports = view.reports;
-  const groups = useMemo(() => groupFinancialReports(filteredReports), [filteredReports]);
+  const isRegulationCategory = view.type === 'documents' && isRegulation46Category(category);
   const disclosures = useMemo(() => getRegulationDisclosures(reports, category), [reports, category]);
+  const disclosure = isRegulationCategory && disclosureId ? disclosures.find((row) => row.id === disclosureId && row.reports) : undefined;
+  const invalidDisclosure = isRegulationCategory && disclosureId && !disclosure;
+  const isComplianceIndex = isRegulationCategory && !disclosureId;
+  const filteredReports = disclosure ? disclosure.reports : view.reports;
+  const groups = useMemo(() => groupFinancialReports(filteredReports), [filteredReports]);
 
   useEffect(() => {
     if (loading || error || previousView.current === viewKey) return;
@@ -174,9 +178,9 @@ const Financial = () => {
         )}
 
         <div ref={contentRef} className="fin-content" tabIndex={-1}>
-          {!isDirectory && <Link to="/investors/financial" className="fin-back-link"><FiArrowLeft aria-hidden="true" /> Back to Investor Home</Link>}
+          {!isDirectory && <Link to={isRegulationCategory && disclosureId ? categoryHref(category) : '/investors/financial'} className="fin-back-link"><FiArrowLeft aria-hidden="true" /> {isRegulationCategory && disclosureId ? 'Back to Regulation 46' : 'Back to Investor Home'}</Link>}
           <header className={`fin-page-heading ${isDirectory ? 'fin-directory-heading' : ''}`}>
-            <h2>{loading || error ? 'Investors' : view.label}</h2>
+            <h2>{loading || error ? 'Investors' : disclosure ? disclosure.label : view.label}</h2>
             {isDirectory && <p>Select a category to view financial reports and shareholder documents.</p>}
           </header>
           <div id="fin-results" className="fin-results" role="region" aria-label="Financial documents" aria-busy={loading}>
@@ -198,23 +202,25 @@ const Financial = () => {
             ) : isComplianceIndex ? (
               <section className="fin-compliance" aria-labelledby="fin-compliance-title">
                 <h3 id="fin-compliance-title">Disclosures under Regulation 46 of the LODR</h3>
-                <p>Select “Click here” to open a published document in a new tab.</p>
+                <p>Select “Click here” to view the relevant company page or published documents. Documents open in a new tab.</p>
                 {disclosures.length === 0 ? <div className="fin-state"><h3>No documents available</h3><p>Disclosures will appear here when published.</p></div> : (
                   <div className="fin-table-wrap">
                     <table className="fin-table fin-compliance-table">
                       <caption className="fin-sr-only">Published documents under Regulation 46</caption>
                       <thead><tr><th scope="col">Particulars</th><th scope="col">Weblink</th></tr></thead>
-                      <tbody>{disclosures.map((report, index) => <tr key={report.id || `${report.file_name}-${index}`}>
-                        <th scope="row">{report.file_name}</th>
-                        <td>{report.file_url ? <a href={report.file_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${report.file_name} (new tab)`}>Click here</a>
-                          : report.html_content ? <button type="button" className="fin-disclosure-link" onClick={() => openHtmlDocument(report)} aria-label={`Open ${report.file_name} (new tab)`}>Click here</button>
-                            : <span className="fin-compliance-status">File unavailable</span>}</td>
+                      <tbody>{disclosures.map((row) => <tr key={row.id}>
+                        <th scope="row">{row.label}</th>
+                        <td>{row.page ? <Link to={row.page} aria-label={`View ${row.label}`}>Click here</Link>
+                          : row.reports ? <Link to={`${categoryHref(category)}&disclosure=${encodeURIComponent(row.id)}`} aria-label={`View ${row.label}`}>Click here</Link>
+                            : row.report.file_url ? <a href={row.report.file_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${row.label} (new tab)`}>Click here</a>
+                              : row.report.html_content ? <button type="button" className="fin-disclosure-link" onClick={() => openHtmlDocument(row.report)} aria-label={`Open ${row.label} (new tab)`}>Click here</button>
+                                : <span className="fin-compliance-status">File unavailable</span>}</td>
                       </tr>)}</tbody>
                     </table>
                   </div>
                 )}
               </section>
-            ) : view.type === 'not-found' ? (
+            ) : view.type === 'not-found' || invalidDisclosure ? (
               <div className="fin-state"><h2>This category is not available</h2><p>Please choose a category from the tabs above, or view all documents.</p><Link className="fin-category-button" to="?view=all">View All Documents</Link></div>
             ) : (
               <>

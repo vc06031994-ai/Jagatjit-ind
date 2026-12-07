@@ -4,51 +4,59 @@ import { getRegulationDisclosures, isRegulation46Category } from './regulationDi
 
 const category = 'Details under Regulation 46';
 const report = (id, file_name, categories = [category], extra = {}) => ({ id, file_name, categories, ...extra });
+const group = (rows, id) => rows.find((row) => row.id === id)?.reports || [];
 
-test('the spreadsheet-style view belongs only to Regulation 46', () => {
-  for (const label of ['Details under Regulation 46', 'details under regulation46', 'Disclosures under Regulation 46 of the LODR']) {
-    assert.equal(isRegulation46Category(label), true, label);
-  }
+test('the reference view belongs only to Regulation 46', () => {
+  for (const label of [category, 'details under regulation46', 'Disclosures under Regulation 46 of the LODR']) assert.ok(isRegulation46Category(label));
   for (const label of ['Corporate Governance Reports', 'Share Holding Pattern', 'Regulation 47', 'Regulation 460', '']) {
-    assert.equal(isRegulation46Category(label), false, label);
+    assert.equal(isRegulation46Category(label), false);
+    assert.deepEqual(getRegulationDisclosures([], label), []);
   }
 });
 
-test('rows are actual selected CMS records, not sheet requirements or inferred matches', () => {
+test('column D links business to Our Story and existing MOA/AOA from the Regulation 46 folder', () => {
+  const moa = report('moa', 'Memorandum of Association', [category], { file_url: 'https://example.org/moa.pdf' });
+  const aoa = report('aoa', 'AOA');
+  const rows = getRegulationDisclosures([moa, aoa, report('unrelated', 'MOA draft', ['Other'])], category);
+  assert.equal(rows[0].page, '/aboutus/about');
+  assert.equal(rows.find((row) => row.id === 'page-directors').page, '/aboutus/ourteam');
+  assert.deepEqual(group(rows, 'aa'), [aoa, moa]);
+  assert.equal(group(rows, 'aa')[1].file_url, moa.file_url);
+});
+
+test('review items link actual matching documents across CMS categories, without unrelated reports', () => {
   const records = [
-    report('moa', 'Current company MOA'),
-    report('new', 'A newly published company disclosure'),
-    report('policy', 'Whistle Blower Policy', ['Policies']),
+    report('whistle', 'Whistle Blower Policy', ['Policies']),
+    report('results', 'Results 2025', ['Financial Results']),
+    report('annual', 'Annual Report 2025', ['Annual Report']),
+    report('return', 'MGT-7 2025', ['Annual Report']),
+    report('extract', 'MGT-9 2020', ['Annual Report']),
     report('gov', 'Corporate Governance June 2025', ['Corporate Governance Reports']),
-    report('other', 'Other Regulation 46 record', ['Disclosures under Regulation 46']),
+    report('shares', 'June 2025', ['Share Holding Pattern']),
   ];
-  assert.deepEqual(getRegulationDisclosures(records, category).map((item) => item.id), ['new', 'moa']);
-  assert.deepEqual(getRegulationDisclosures(records, 'Corporate Governance Reports'), []);
-  assert.equal(getRegulationDisclosures([], category).length, 0);
-});
-
-test('preserves original file URLs, HTML-only records, missing files, and undated documents', () => {
-  const records = [
-    report('file', 'Uploaded document', [category], { file_url: 'https://example.org/a.pdf', file_date: '2025-06-30' }),
-    report('html', 'HTML disclosure', [category], { html_content: '<table><tr><td>Company information</td></tr></table>' }),
-    report('missing', 'Unavailable disclosure'),
-    report('multi', 'Multi category record', ['Policies', ' details UNDER Regulation 46 ']),
-  ];
-  const original = JSON.stringify(records);
   const rows = getRegulationDisclosures(records, category);
-  assert.equal(rows.length, 4);
-  assert.equal(rows[0], records[0]);
-  assert.equal(rows.find((item) => item.id === 'html').html_content, records[1].html_content);
-  assert.equal(rows.find((item) => item.id === 'file').file_url, records[0].file_url);
-  assert.equal(JSON.stringify(records), original);
-  assert.ok(!rows.some((item) => Object.hasOwn(item, 'sourceNA')));
+  assert.deepEqual(group(rows, 'e').map((item) => item.id), ['whistle']);
+  assert.deepEqual(group(rows, 'l-ii').map((item) => item.id), ['results']);
+  assert.deepEqual(group(rows, 'l-iii').map((item) => item.id), ['annual']);
+  assert.deepEqual(group(rows, 'z').map((item) => item.id), ['return']);
+  assert.deepEqual(group(rows, 'm').map((item) => item.id), ['shares']);
+  assert.ok(!JSON.stringify(rows).includes('gov'));
+  assert.ok(!rows.some((row) => row.id === 'za'));
 });
 
-test('newest documents are first without dropping revisions with the same title', () => {
+test('keeps all revisions, HTML, unavailable and unmatched folder records without mutations', () => {
   const records = [
     report('older', 'MOA', [category], { file_date: '2020-01-01' }),
     report('latest', 'MOA', [category], { file_date: '2025-01-01' }),
-    report('undated', 'Other document'),
+    report('html', 'HTML disclosure', [category], { html_content: '<p>Information</p>' }),
+    report('missing', 'Unavailable disclosure'),
   ];
-  assert.deepEqual(getRegulationDisclosures(records, category).map((item) => item.id), ['latest', 'older', 'undated']);
+  const before = JSON.stringify(records);
+  const rows = getRegulationDisclosures(records, category);
+  assert.deepEqual(group(rows, 'aa').map((item) => item.id), ['latest', 'older']);
+  assert.equal(rows.find((row) => row.id === 'document-html').report, records[2]);
+  assert.equal(rows.find((row) => row.id === 'document-missing').report, records[3]);
+  assert.ok(!rows.some((row) => row.id === 'document-latest'));
+  assert.equal(JSON.stringify(records), before);
+  assert.ok(!JSON.stringify(rows).includes('sourceNA'));
 });
