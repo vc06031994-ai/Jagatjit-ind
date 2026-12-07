@@ -43,7 +43,7 @@ export function getRegulationDisclosures(reports, category) {
       matches.forEach((report) => covered.add(report));
     }
     if (rule.id === 'aa') {
-      rows.push({ id: 'page-directors', label: 'Board of Directors — Profiles', page: '/aboutus/ourteam' });
+      rows.push({ id: 'page-directors', label: 'Board of Directors — Profiles', page: '/aboutus/ourteam/team' });
     }
   }
   // Preserve every folder record, including new disclosures not listed in the

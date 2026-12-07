@@ -19,7 +19,7 @@ test('column D links business to Our Story and existing MOA/AOA from the Regulat
   const aoa = report('aoa', 'AOA');
   const rows = getRegulationDisclosures([moa, aoa, report('unrelated', 'MOA draft', ['Other'])], category);
   assert.equal(rows[0].page, '/aboutus/about');
-  assert.equal(rows.find((row) => row.id === 'page-directors').page, '/aboutus/ourteam');
+  assert.equal(rows.find((row) => row.id === 'page-directors').page, '/aboutus/ourteam/team');
   assert.deepEqual(group(rows, 'aa'), [aoa, moa]);
   assert.equal(group(rows, 'aa')[1].file_url, moa.file_url);
 });

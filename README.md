@@ -35,7 +35,7 @@ in `api/`. See `api/README.md` for Laravel setup.
 
 - Details under Regulation 46 retains the Particulars | Weblink layout.
   Column D (JIL Remarks) guides linking, not company content: Details of
-  Business links to `/aboutus/about`, and Board profiles to `/aboutus/ourteam`.
+  Business links to `/aboutus/about`, and Board profiles to `/aboutus/ourteam/team`.
   These links do not imply that page content has been revised or approved.
 - MOA/AOA links to all matching records already in the selected Regulation 46
   category. Other marked review items link to matching published CMS reports
