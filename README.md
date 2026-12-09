@@ -52,3 +52,26 @@ in `api/`. See `api/README.md` for Laravel setup.
   spreadsheet-based N/A assertions or Excel download appear publicly.
 - Corporate Governance, Shareholding, Option 1 cards, All Documents and other
   categories retain their existing views. No CMS source records are modified.
+
+## Team-New (Option 1 preview)
+
+- `/aboutus/ourteam/team-new` is an independent clone linked immediately below
+  Our Team in both desktop and mobile Our Story navigation. The original route,
+  component, hero styling, and Regulation 46 Board link are unchanged.
+- Hero and Corporate Members section retain the existing page design. Only the
+  management profile area uses the reference-inspired image-card grid: four
+  columns on desktop, two on tablet, one on mobile, centered name/designation,
+  and an upward text transition/darker image on hover or keyboard focus.
+- Uses existing published `managementTeam` entries ordered by `fields.index`,
+  with the same `name`, `designation`, and `memberImage` fields. No new Contentful
+  content type or write access is needed. Reads all pages; errors offer retry.
+  Missing/unavailable photos leave readable name/designation cards.
+- No profile-detail links, experience accordions, or new CMS entries are added
+  to these cards. Touch devices show the labels without needing hover; reduced
+  motion preferences disable transitions.
+- Reference live hover could not be inspected in this environment due to
+  `ERR_CONNECTION_CLOSED`; styling follows supplied screenshots/hover description.
+- Run `node --test src/Components/AboutUs/OurTeam/teamNewData.test.js` for the new
+  data tests and `npm run test:financial` for existing investor regression tests.
+  Live published content requires the existing `.env.local` Contentful settings;
+  local browser verification uses mocked entries and is not a live CMS audit.

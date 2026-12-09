@@ -114,6 +114,9 @@ const MobileNav = () => {
                                                     <Link className="nav-link" to="/aboutus/ourteam/team">Our Team</Link>
                                                 </li>
                                                 <li className="nav-item">
+                                                    <Link className="nav-link" to="/aboutus/ourteam/team-new">Team-New</Link>
+                                                </li>
+                                                <li className="nav-item">
                                                     <Link className="nav-link" to="/aboutUs/values">Values</Link>
                                                 </li>
                                                 <li className="nav-item">

@@ -108,6 +108,7 @@ function Navbar({ show, scrollStop }) {
                                 <Link to="/aboutus/about">ABOUT US</Link>
                                 <Link to='/aboutUs/heritage/timeline'>HERITAGE</Link>
                                 <Link to="/aboutus/ourteam/team">OUR TEAM</Link>
+                                <Link to="/aboutus/ourteam/team-new">TEAM-NEW</Link>
                                 <Link to='/aboutUs/values'>VALUES</Link>                        
                                 <Link to="/aboutus/press">PRESS</Link>
                             </div>
