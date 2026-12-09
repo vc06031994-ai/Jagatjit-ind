@@ -33,8 +33,8 @@
   object-fit: cover;
   object-position: center top;
   transform: translateY(0) scale(1);
-  transform-origin: center center;
-  transition: transform 600ms cubic-bezier(.2, .65, .3, 1);
+  transform-origin: center top;
+  transition: transform 700ms cubic-bezier(.2, .65, .3, 1);
 }
 
 .team-new-page .team-new-card::before,
@@ -48,11 +48,11 @@
 
 .team-new-page .team-new-card::before {
   /* Warm charcoal matches the site palette while keeping white captions readable. */
-  background: linear-gradient(180deg, rgb(37 35 31 / 4%) 0%, rgb(37 35 31 / 12%) 35%, rgb(37 35 31 / 82%) 100%);
+  background: linear-gradient(180deg, rgb(37 35 31 / 0%) 0%, rgb(37 35 31 / 4%) 45%, rgb(37 35 31 / 25%) 70%, rgb(37 35 31 / 72%) 100%);
 }
 
 .team-new-page .team-new-card::after {
-  background: rgb(37 35 31 / 44%);
+  background: rgb(37 35 31 / 32%);
   opacity: 0;
   transition: opacity 450ms ease;
 }
@@ -94,7 +94,7 @@
 }
 
 .team-new-page .team-new-card:focus-visible .team-new-photo {
-  transform: translateY(-1%) scale(1.06);
+  transform: translateY(-.25%) scale(1.02);
 }
 
 .team-new-page .team-new-card:focus-visible::after { opacity: 1; }
@@ -105,7 +105,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .team-new-page .team-new-card:hover .team-new-photo {
-    transform: translateY(-1%) scale(1.06);
+    transform: translateY(-.25%) scale(1.02);
   }
   .team-new-page .team-new-card:hover::after { opacity: 1; }
   .team-new-page .team-new-card:hover .team-new-card-text {

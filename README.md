@@ -64,8 +64,9 @@ in `api/`. See `api/README.md` for Laravel setup.
   438 × 608 portrait ratio so photos are not square-cropped at rest, with centered name/designation,
   smaller theme-font (TradeGothicLT) names, a theme-matched warm-charcoal gradient, and a limited upward caption
   transition/darker image on hover or keyboard focus (not full centering).
-  The photo smoothly zooms 6% and slides upward 1% within the clipped card;
-  reduced-motion preferences disable this image movement.
+  The photo subtly zooms 2% and slides upward 0.25% over 700ms within the clipped card;
+  a lighter lower-third gradient and soft hover tint avoid obscuring the face.
+  Reduced-motion preferences disable this image movement.
 - Uses existing published `managementTeam` entries ordered by `fields.index`,
   with the same `name`, `designation`, and `memberImage` fields. No new Contentful
   content type or write access is needed. Reads all pages; errors offer retry.
