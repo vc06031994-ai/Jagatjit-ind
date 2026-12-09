@@ -43,12 +43,12 @@
 }
 
 .team-new-page .team-new-card::before {
-  /* Soft slate tint like the reference, rather than fading into solid black. */
-  background: linear-gradient(180deg, rgb(31 43 52 / 4%) 0%, rgb(31 43 52 / 12%) 35%, rgb(31 43 52 / 82%) 100%);
+  /* Warm charcoal matches the site palette while keeping white captions readable. */
+  background: linear-gradient(180deg, rgb(37 35 31 / 4%) 0%, rgb(37 35 31 / 12%) 35%, rgb(37 35 31 / 82%) 100%);
 }
 
 .team-new-page .team-new-card::after {
-  background: rgb(31 43 52 / 44%);
+  background: rgb(37 35 31 / 44%);
   opacity: 0;
   transition: opacity 450ms ease;
 }
