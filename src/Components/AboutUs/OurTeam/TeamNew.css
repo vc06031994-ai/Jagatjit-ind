@@ -34,7 +34,7 @@
   object-position: center top;
   transform: translateY(0) scale(1);
   transform-origin: center top;
-  transition: transform 700ms cubic-bezier(.2, .65, .3, 1);
+  transition: transform 650ms ease;
 }
 
 .team-new-page .team-new-card::before,
@@ -47,12 +47,14 @@
 }
 
 .team-new-page .team-new-card::before {
-  /* Warm charcoal matches the site palette while keeping white captions readable. */
-  background: linear-gradient(180deg, rgb(37 35 31 / 0%) 0%, rgb(37 35 31 / 4%) 45%, rgb(37 35 31 / 25%) 70%, rgb(37 35 31 / 72%) 100%);
+  /* Overlay values supplied from the reference; crossfade instead of stacking shades. */
+  background: linear-gradient(180deg, rgba(4, 13, 24, 0.04) 0%, rgba(4, 13, 24, 0.10) 38%, rgba(4, 13, 24, 0.73) 100%);
+  opacity: 1;
+  transition: opacity 450ms ease;
 }
 
 .team-new-page .team-new-card::after {
-  background: rgb(37 35 31 / 32%);
+  background: rgba(5, 17, 29, 0.84);
   opacity: 0;
   transition: opacity 450ms ease;
 }
@@ -97,6 +99,7 @@
   transform: translateY(-.25%) scale(1.02);
 }
 
+.team-new-page .team-new-card:focus-visible::before { opacity: 0; }
 .team-new-page .team-new-card:focus-visible::after { opacity: 1; }
 .team-new-page .team-new-card:focus-visible .team-new-card-text {
   /* Lift the caption by 21% of the card, without centering the whole block. */
@@ -107,6 +110,7 @@
   .team-new-page .team-new-card:hover .team-new-photo {
     transform: translateY(-.25%) scale(1.02);
   }
+  .team-new-page .team-new-card:hover::before { opacity: 0; }
   .team-new-page .team-new-card:hover::after { opacity: 1; }
   .team-new-page .team-new-card:hover .team-new-card-text {
     bottom: 33%;
@@ -139,6 +143,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .team-new-page .team-new-photo,
+  .team-new-page .team-new-card::before,
   .team-new-page .team-new-card::after,
   .team-new-page .team-new-card-text { transition: none; }
   .team-new-page .team-new-card .team-new-photo,

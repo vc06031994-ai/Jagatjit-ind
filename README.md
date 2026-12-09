@@ -62,10 +62,12 @@ in `api/`. See `api/README.md` for Laravel setup.
   management profile area uses the reference-inspired image-card grid: four
   columns on desktop, two on tablet, one on mobile. Cards use a square 1:1
   ratio with cover-cropped portraits and centered name/designation (5px name bottom margin),
-  smaller theme-font (TradeGothicLT) names, a theme-matched warm-charcoal gradient, and a limited upward caption
+  smaller theme-font (TradeGothicLT) names, the supplied reference blue-black gradient, and a limited upward caption
   transition/darker image on hover or keyboard focus (not full centering).
-  The photo subtly zooms 2% and slides upward 0.25% over 700ms within the clipped card;
-  a lighter lower-third gradient and soft hover tint avoid obscuring the face.
+  The photo subtly zooms 2% and slides upward 0.25% over 650ms (ease) within the clipped card;
+  the supplied gradient crossfades to the supplied rgba(5, 17, 29, 0.84) hover
+  overlay over 450ms, avoiding two dark overlays stacking. The supplied CSS does
+  not specify a hover scale, so the existing subtle 2% zoom is retained.
   Reduced-motion preferences disable this image movement.
 - Uses existing published `managementTeam` entries ordered by `fields.index`,
   with the same `name`, `designation`, and `memberImage` fields. No new Contentful
