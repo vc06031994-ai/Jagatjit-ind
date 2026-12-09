@@ -60,7 +60,8 @@ in `api/`. See `api/README.md` for Laravel setup.
   component, hero styling, and Regulation 46 Board link are unchanged.
 - Hero and Corporate Members section retain the existing page design. Only the
   management profile area uses the reference-inspired image-card grid: four
-  columns on desktop, two on tablet, one on mobile, centered name/designation,
+  columns on desktop, two on tablet, one on mobile. Cards match the supplied
+  438 × 608 portrait ratio so photos are not square-cropped at rest, with centered name/designation,
   smaller theme-font (TradeGothicLT) names, a theme-matched warm-charcoal gradient, and a limited upward caption
   transition/darker image on hover or keyboard focus (not full centering).
   The photo smoothly zooms 6% and slides upward 1% within the clipped card;

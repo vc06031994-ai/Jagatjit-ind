@@ -16,7 +16,8 @@
 .team-new-page .team-new-card {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1;
+  /* Match the supplied portraits: show the full 438 × 608 photo at rest. */
+  aspect-ratio: 438 / 608;
   overflow: hidden;
   min-width: 0;
   background: #25231f;
