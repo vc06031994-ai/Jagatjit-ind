@@ -60,7 +60,10 @@ in `api/`. See `api/README.md` for Laravel setup.
   component, hero styling, and Regulation 46 Board link are unchanged.
 - Hero and Corporate Members section retain the existing page design. Only the
   management profile area uses the reference-inspired image-card grid: four
-  columns on desktop, two on tablet, one on mobile. Cards use a square 1:1
+  columns on desktop, two on tablet, one on mobile. The 1px grid gutters have
+  light dividers (including stacked mobile cards); unfilled columns stay transparent.
+  Team-New-only footer rules prevent intermediate-tablet overflow (769–1023px).
+  Cards use a square 1:1
   ratio with cover-cropped portraits and centered name/designation (5px name bottom margin),
   smaller theme-font (TradeGothicLT) names, the supplied reference blue-black gradient, and a limited upward caption
   transition/darker image on hover or keyboard focus (not full centering).

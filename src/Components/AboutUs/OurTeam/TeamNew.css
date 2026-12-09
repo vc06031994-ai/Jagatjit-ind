@@ -23,6 +23,8 @@
   background: #25231f;
   color: #fff;
   text-align: center;
+  /* Paint only the 1px grid gutters; keep unfilled grid columns transparent. */
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.96), 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .team-new-page .team-new-photo {
@@ -148,4 +150,21 @@
   .team-new-page .team-new-card-text { transition: none; }
   .team-new-page .team-new-card .team-new-photo,
   .team-new-page .team-new-card:is(:hover, :focus-visible) .team-new-photo { transform: none; }
+}
+
+/* The shared footer's desktop widths overflow intermediate tablets. Keep this
+   correction exclusive to Team-New; the original Team and other pages stay as-is. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  body:has(.team-new-page) .footer .row-conent {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  body:has(.team-new-page) .footer .row-conent > * {
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+  }
+  body:has(.team-new-page) .footer .footerImage { flex-direction: column; }
+  body:has(.team-new-page) .footer .footerBrand { width: auto; }
 }
