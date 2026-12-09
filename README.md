@@ -61,7 +61,7 @@ in `api/`. See `api/README.md` for Laravel setup.
 - Hero and Corporate Members section retain the existing page design. Only the
   management profile area uses the reference-inspired image-card grid: four
   columns on desktop, two on tablet, one on mobile, centered name/designation,
-  smaller serif names, a soft slate gradient, and a limited upward caption
+  smaller theme-font (TradeGothicLT) names, a soft slate gradient, and a limited upward caption
   transition/darker image on hover or keyboard focus (not full centering).
 - Uses existing published `managementTeam` entries ordered by `fields.index`,
   with the same `name`, `designation`, and `memberImage` fields. No new Contentful
