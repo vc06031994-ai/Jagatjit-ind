@@ -64,10 +64,10 @@ in `api/`. See `api/README.md` for Laravel setup.
   ratio with cover-cropped portraits and centered name/designation (5px name bottom margin),
   smaller theme-font (TradeGothicLT) names, the supplied reference blue-black gradient, and a limited upward caption
   transition/darker image on hover or keyboard focus (not full centering).
-  The photo subtly zooms 2% and slides upward 0.25% over 650ms (ease) within the clipped card;
-  the supplied gradient crossfades to the supplied rgba(5, 17, 29, 0.84) hover
-  overlay over 450ms, avoiding two dark overlays stacking. The supplied CSS does
-  not specify a hover scale, so the existing subtle 2% zoom is retained.
+  The photo uses the inspected `scale(1.03)` with a 0.3s
+  `cubic-bezier(0.3, 0.1, 0.3, 1)` transition, with no image translation.
+  The bottom gradient crossfades to the inspected rgba(34, 45, 56, 0.5)
+  hover overlay over 450ms, avoiding two dark overlays stacking.
   Reduced-motion preferences disable this image movement.
 - Uses existing published `managementTeam` entries ordered by `fields.index`,
   with the same `name`, `designation`, and `memberImage` fields. No new Contentful

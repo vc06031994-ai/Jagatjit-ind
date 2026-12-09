@@ -32,9 +32,9 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transform: translateY(0) scale(1);
-  transform-origin: center top;
-  transition: transform 650ms ease;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 0.3s cubic-bezier(0.3, 0.1, 0.3, 1), -webkit-transform 0.3s cubic-bezier(0.3, 0.1, 0.3, 1);
 }
 
 .team-new-page .team-new-card::before,
@@ -54,7 +54,7 @@
 }
 
 .team-new-page .team-new-card::after {
-  background: rgba(5, 17, 29, 0.84);
+  background: rgba(34, 45, 56, 0.5);
   opacity: 0;
   transition: opacity 450ms ease;
 }
@@ -96,7 +96,7 @@
 }
 
 .team-new-page .team-new-card:focus-visible .team-new-photo {
-  transform: translateY(-.25%) scale(1.02);
+  transform: scale(1.03);
 }
 
 .team-new-page .team-new-card:focus-visible::before { opacity: 0; }
@@ -108,7 +108,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .team-new-page .team-new-card:hover .team-new-photo {
-    transform: translateY(-.25%) scale(1.02);
+    transform: scale(1.03);
   }
   .team-new-page .team-new-card:hover::before { opacity: 0; }
   .team-new-page .team-new-card:hover::after { opacity: 1; }
