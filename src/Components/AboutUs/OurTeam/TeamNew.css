@@ -31,6 +31,9 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: transform 600ms cubic-bezier(.2, .65, .3, 1);
 }
 
 .team-new-page .team-new-card::before,
@@ -89,6 +92,10 @@
   outline-offset: -3px;
 }
 
+.team-new-page .team-new-card:focus-visible .team-new-photo {
+  transform: translateY(-1%) scale(1.06);
+}
+
 .team-new-page .team-new-card:focus-visible::after { opacity: 1; }
 .team-new-page .team-new-card:focus-visible .team-new-card-text {
   /* Lift the caption by 21% of the card, without centering the whole block. */
@@ -96,6 +103,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .team-new-page .team-new-card:hover .team-new-photo {
+    transform: translateY(-1%) scale(1.06);
+  }
   .team-new-page .team-new-card:hover::after { opacity: 1; }
   .team-new-page .team-new-card:hover .team-new-card-text {
     bottom: 33%;
@@ -127,6 +137,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .team-new-page .team-new-photo,
   .team-new-page .team-new-card::after,
   .team-new-page .team-new-card-text { transition: none; }
+  .team-new-page .team-new-card .team-new-photo,
+  .team-new-page .team-new-card:is(:hover, :focus-visible) .team-new-photo { transform: none; }
 }
