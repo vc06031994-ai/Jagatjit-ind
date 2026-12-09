@@ -43,11 +43,12 @@
 }
 
 .team-new-page .team-new-card::before {
-  background: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / 25%) 45%, rgb(0 0 0 / 85%) 100%);
+  /* Soft slate tint like the reference, rather than fading into solid black. */
+  background: linear-gradient(180deg, rgb(31 43 52 / 4%) 0%, rgb(31 43 52 / 12%) 35%, rgb(31 43 52 / 82%) 100%);
 }
 
 .team-new-page .team-new-card::after {
-  background: rgb(0 0 0 / 42%);
+  background: rgb(31 43 52 / 44%);
   opacity: 0;
   transition: opacity 450ms ease;
 }
@@ -58,24 +59,24 @@
   left: 20px;
   right: 20px;
   bottom: 12%;
-  transform: translateY(0);
-  transition: bottom 450ms ease, transform 450ms ease;
+  transition: bottom 450ms ease;
   overflow-wrap: anywhere;
 }
 
 .team-new-page .team-new-name {
   margin: 0 0 12px;
   color: #fff;
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: clamp(18px, 1.45vw, 24px);
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: none;
 }
 
 .team-new-page .team-new-designation {
   margin: 0;
   color: #fff;
-  font-family: 'Josefin Sans', sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
@@ -90,15 +91,14 @@
 
 .team-new-page .team-new-card:focus-visible::after { opacity: 1; }
 .team-new-page .team-new-card:focus-visible .team-new-card-text {
-  bottom: 50%;
-  transform: translateY(50%);
+  /* Lift the caption by 21% of the card, without centering the whole block. */
+  bottom: 33%;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .team-new-page .team-new-card:hover::after { opacity: 1; }
   .team-new-page .team-new-card:hover .team-new-card-text {
-    bottom: 50%;
-    transform: translateY(50%);
+    bottom: 33%;
   }
 }
 
@@ -124,7 +124,6 @@
 @media (max-width: 575px) {
   .team-new-page .team-new-grid { grid-template-columns: minmax(0, 1fr); }
   .team-new-page .team-new-profiles { padding-bottom: 35px; }
-  .team-new-page .team-new-name { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
