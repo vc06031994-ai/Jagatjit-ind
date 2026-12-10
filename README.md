@@ -61,7 +61,7 @@ in `api/`. See `api/README.md` for Laravel setup.
 - Hero and Corporate Members section retain the existing page design. Only the
   management profile area uses the reference-inspired image-card grid: four
   columns on desktop, two on tablet, one on mobile. The grid uses a 5px gap
-  on mobile (up to 575px) and 1px otherwise, without card box-shadows;
+  on mobile (up to 575px) and 3px otherwise, without card box-shadows;
   unfilled columns stay transparent.
   Team-New-only footer rules prevent intermediate-tablet overflow (769–1023px).
   Cards use a square 1:1
