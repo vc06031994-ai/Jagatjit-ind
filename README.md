@@ -94,6 +94,9 @@ in `api/`. See `api/README.md` for Laravel setup.
 - Independent local-data clone of the Team-New hero and profile grid. Original
   Team and CMS-backed Team-New components/records remain unchanged. Reuses their
   current fonts, responsive layout, mobile 5px gap, zoom and overlay styles.
+  Team-New and Team-Local share a compact mobile hero (up to 767px), with a
+  cover background, scaled heading, fixed-navbar clearance, and 24px card spacing;
+  the original Team hero is unaffected.
 - Six supplied, explicitly named photographs map to local profiles in
   `src/Components/AboutUs/OurTeam/teamLocalData.js`. Existing Ravi Manchanda and
   Devender Gulia designations are retained; four new names/designations are as

@@ -136,6 +136,25 @@
   .team-new-page .team-new-profiles { width: calc(100% - 40px); }
 }
 
+/* Compact mobile banner: fill the hero rather than letterboxing a wide image
+   inside 70vh. Top padding keeps its title clear of the fixed mobile navbar. */
+@media (max-width: 767px) {
+  .team-new-page .team-hero {
+    height: clamp(280px, 85vw, 360px);
+    padding: 88px 24px 32px;
+    margin-bottom: 24px;
+    background-size: cover;
+    background-position: center;
+  }
+  .team-new-page .team-hero .heading-top {
+    max-width: 320px;
+    margin: 0;
+    font-size: clamp(36px, 10vw, 44px) !important;
+    line-height: 1.08;
+    text-align: center;
+  }
+}
+
 @media (max-width: 575px) {
   .team-new-page .team-new-grid { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .team-new-page .team-new-profiles { padding-bottom: 35px; }
