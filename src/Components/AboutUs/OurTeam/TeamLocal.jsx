@@ -1,9 +1,9 @@
-import { localTeamMembers } from './teamLocalData.js';
+import { localTeamMembers, localCorporateMembers } from './teamLocalData.js';
 import './OurTeam.css';
 import './TeamNew.css';
+import './TeamLocal.css';
 
 // Unlisted direct-route variant: same hero/cards, entirely local content.
-// No Corporate Members data was supplied, so no CMS-backed section is mounted.
 const TeamLocal = () => (
   <div className="team-new-page team-local-page">
     <section className="manage-team">
@@ -21,6 +21,22 @@ const TeamLocal = () => (
                 <p className="team-new-designation">{designation}</p>
               </div>
             </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section className="cor-team" aria-labelledby="team-local-corporate-title">
+      <div className="container">
+        <h2 id="team-local-corporate-title" className="g-heading-4-yellow text-center memberheading">Corporate Members</h2>
+        <div className="row">
+          {localCorporateMembers.map((member) => (
+            <div key={member.id} className="col-md-4 mb-4">
+              <h3 className="global-p-2 membername">{member.name}</h3>
+              <p className="global-p-2 memberdesignation">{member.designation}</p>
+              <p className="global-p-2 memberexperience">Total Experience: {member.experience} Years</p>
+              <p className="global-p-2 timewith">Time With JIL: {member.time} years</p>
+              <p className="global-p-2 membercontact">Contact: {member.contactMail}</p>
+            </div>
           ))}
         </div>
       </div>

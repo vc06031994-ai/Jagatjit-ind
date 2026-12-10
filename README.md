@@ -100,6 +100,7 @@ in `api/`. See `api/README.md` for Laravel setup.
   supplied by the client. Images are optimized WebP files in
   `public/images/team-local/` with no generated imagery or image edits.
 - This page makes no Contentful requests and needs no CMS environment variables.
-  No Corporate Members entries were supplied locally, so that CMS-backed section
-  is not mounted on this variant; it remains unchanged on Team-New.
+  Corporate Members is also local: Ajeet Singh and Prince Garg details follow
+  the supplied screenshot, with the existing corporate-section background and
+  responsive layout. The CMS-backed version remains unchanged on Team-New.
 - Test all team data with `node --test src/Components/AboutUs/OurTeam/*.test.js`.

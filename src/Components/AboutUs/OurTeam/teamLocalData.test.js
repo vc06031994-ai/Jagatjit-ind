@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { localTeamMembers } from './teamLocalData.js';
+import { localTeamMembers, localCorporateMembers } from './teamLocalData.js';
 
 test('six local profiles use the supplied filenames, names and designations', () => {
   assert.deepEqual(localTeamMembers.map(({name, designation}) => [name, designation]), [
@@ -28,4 +28,12 @@ test('local route has no Contentful calls or navigation links', () => {
   }
   const app = readFileSync(new URL('../../../App.jsx', import.meta.url), 'utf8');
   assert.match(app, /path="\/aboutus\/ourteam\/team-local" element=\{<TeamLocal \/>\}/);
+});
+
+test('Corporate Members matches the supplied screenshot without CMS records', () => {
+  assert.deepEqual(localCorporateMembers.map(({ name, designation, experience, time, contactMail }) =>
+    [name, designation, experience, time, contactMail]), [
+    ['AJEET SINGH', 'Associate Director - Institutional Sales', '21+', '5+', 'ajeetsingh@jagatjit.com'],
+    ['PRINCE GARG', 'Executive Vice President - International Business', '22+', '5+', 'princegarg@jagatjit.com'],
+  ]);
 });

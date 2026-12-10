@@ -8,3 +8,17 @@ export const localTeamMembers = [
   { id: 'eiti-singhal', name: 'EITI SINGHAL', designation: 'Chief Marketing Officer' },
   { id: 'abhishek-kumar-singh', name: 'ABHISHEK KUMAR SINGH', designation: 'Chief Information Officer' },
 ].map((member) => ({ ...member, image: `/images/team-local/${member.id}.webp` }));
+
+// Corporate Members details transcribed from the supplied section screenshot.
+export const localCorporateMembers = [
+  {
+    id: 'ajeet-singh', name: 'AJEET SINGH',
+    designation: 'Associate Director - Institutional Sales',
+    experience: '21+', time: '5+', contactMail: 'ajeetsingh@jagatjit.com',
+  },
+  {
+    id: 'prince-garg', name: 'PRINCE GARG',
+    designation: 'Executive Vice President - International Business',
+    experience: '22+', time: '5+', contactMail: 'princegarg@jagatjit.com',
+  },
+];

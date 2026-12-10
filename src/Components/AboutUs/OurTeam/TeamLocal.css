@@ -1,0 +1,25 @@
+/* Local clone only: keep the original corporate backdrop and text styling,
+   but let the section grow instead of clipping details on shorter screens. */
+.team-local-page .cor-team {
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: 0;
+  padding: 64px 0;
+}
+
+.team-local-page .cor-team .membername {
+  font-family: 'TradeGothicLT', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.team-local-page .cor-team .membercontact { overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .team-local-page .cor-team .memberheading {
+    font-size: 40px;
+    line-height: 1.2;
+    margin: 0 0 36px;
+  }
+}
