@@ -86,3 +86,20 @@ in `api/`. See `api/README.md` for Laravel setup.
   data tests and `npm run test:financial` for existing investor regression tests.
   Live published content requires the existing `.env.local` Contentful settings;
   local browser verification uses mocked entries and is not a live CMS audit.
+
+## Team-Local (unlisted, no Contentful)
+
+- Direct route: `/aboutus/ourteam/team-local`. Intentionally absent from desktop
+  and mobile navigation; unlisted is not access control or password protection.
+- Independent local-data clone of the Team-New hero and profile grid. Original
+  Team and CMS-backed Team-New components/records remain unchanged. Reuses their
+  current fonts, responsive layout, mobile 5px gap, zoom and overlay styles.
+- Six supplied, explicitly named photographs map to local profiles in
+  `src/Components/AboutUs/OurTeam/teamLocalData.js`. Existing Ravi Manchanda and
+  Devender Gulia designations are retained; four new names/designations are as
+  supplied by the client. Images are optimized WebP files in
+  `public/images/team-local/` with no generated imagery or image edits.
+- This page makes no Contentful requests and needs no CMS environment variables.
+  No Corporate Members entries were supplied locally, so that CMS-backed section
+  is not mounted on this variant; it remains unchanged on Team-New.
+- Test all team data with `node --test src/Components/AboutUs/OurTeam/*.test.js`.

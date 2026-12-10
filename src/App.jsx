@@ -36,6 +36,7 @@ import { Loading } from "./Components/Loading/Loading";
 import About from './Components/AboutUs/AboutPage/About';
 import Team from './Components/AboutUs/OurTeam/Team';
 import TeamNew from './Components/AboutUs/OurTeam/TeamNew';
+import TeamLocal from './Components/AboutUs/OurTeam/TeamLocal';
 import TimeLine from './Components/AboutUs/Heritage/TimeLine';
 import FileUpload from './Components/File_upload/FileUpload';
 import PreQip from './Components/Investors/PreQIP/PreQip'
@@ -139,6 +140,7 @@ function App() {
           <Route path="/aboutus/ourteam" element={<OurTeam />} />
           <Route path="/aboutus/ourteam/team" element={<Team />} />
           <Route path="/aboutus/ourteam/team-new" element={<TeamNew />} />
+          <Route path="/aboutus/ourteam/team-local" element={<TeamLocal />} />
           <Route path="/aboutus/heritage/timeline" element={<TimeLine />} />
           <Route path="/aboutus/heritage" element={<Heritage />} />
           <Route path="/aboutus/values" element={<Values />} />
